@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vinylapp-kube-deploy
+  labels:
+    name: vinylapp-kube-deploy
+    app: vinylapp-kube-app
+spec:
+  replicas: 2    
+  selector:
+    matchLabels:
+      name: vinylapp-kube-pod
+      app: vinylapp-kube-app
+  template:
+    metadata:
+      name: vinylapp-kube-pod
+      labels:
+        name: vinylapp-kube-pod
+        app: vinylapp-kube-app
+    spec:
+      containers:
+        - name: vinylapp-kube-container
+          image: 511975902772.dkr.ecr.us-east-1.amazonaws.com/vinylapi:latest
+          imagePullPolicy: Always
+          resources:
+            limits:
+              memory: 512Mi
+              cpu: "1"
+            requests:
+              memory: 128Mi
+              cpu: "0.2"
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3001
+            initialDelaySeconds: 5
+            periodSeconds: 5
+
